@@ -1,59 +1,193 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Dokumentasi Instalasi Project Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 1. Deskripsi Project
 
-## About Laravel
+Project ini merupakan aplikasi berbasis web yang dikembangkan menggunakan framework Laravel. Dokumentasi ini menjelaskan langkah-langkah instalasi dan konfigurasi project agar dapat dijalankan di lingkungan lokal.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 2. Persyaratan Sistem
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Sebelum melakukan instalasi, pastikan perangkat telah memiliki aplikasi berikut:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP sesuai versi Laravel yang digunakan.
+- Composer.
+- MySQL atau MariaDB.
+- Web server lokal, seperti XAMPP.
+- Git (opsional, jika project diambil dari repository).
 
-## Learning Laravel
+## 3. Cara Instalasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Langkah 1: Clone atau Download Project
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Jika project tersedia di GitHub, jalankan perintah berikut pada terminal:
 
-## Laravel Sponsors
+```bash
+git clone URL_REPOSITORY
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Masuk ke folder project:
 
-### Premium Partners
+```bash
+cd nama-project
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+Jika project sudah tersedia di komputer, buka terminal pada folder project tersebut.
 
-## Contributing
+### Langkah 2: Install Dependency Laravel
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Jalankan perintah berikut untuk menginstal seluruh dependency yang dibutuhkan:
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Tunggu hingga proses instalasi selesai.
 
-## Security Vulnerabilities
+### Langkah 3: Konfigurasi File Environment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Salin file `.env.example` menjadi `.env`.
 
-## License
+Pada Windows, jalankan:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+copy .env.example .env
+```
+
+Pada Linux atau macOS, jalankan:
+
+```bash
+cp .env.example .env
+```
+
+File `.env` digunakan untuk mengatur konfigurasi aplikasi, seperti database dan lingkungan pengembangan.
+
+### Langkah 4: Generate Application Key
+
+Jalankan perintah berikut:
+
+```bash
+php artisan key:generate
+```
+
+Perintah ini akan menghasilkan application key yang digunakan Laravel untuk kebutuhan keamanan aplikasi.
+
+### Langkah 5: Membuat Database
+
+1. Jalankan XAMPP.
+2. Aktifkan Apache dan MySQL.
+3. Buka phpMyAdmin melalui browser:
+
+   `http://localhost/phpmyadmin`
+
+4. Buat database baru sesuai nama database project.
+
+Contoh nama database:
+
+```text
+db_project_laravel
+```
+
+### Langkah 6: Konfigurasi Database
+
+Buka file `.env`, kemudian sesuaikan konfigurasi database dengan database yang telah dibuat.
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_project_laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Jika database menggunakan username atau password yang berbeda, sesuaikan dengan konfigurasi MySQL masing-masing.
+
+### Langkah 7: Menjalankan Migration
+
+Jalankan perintah berikut untuk membuat tabel database berdasarkan file migration:
+
+```bash
+php artisan migrate
+```
+
+Jika project menyediakan data awal melalui seeder, jalankan:
+
+```bash
+php artisan db:seed
+```
+
+Atau jalankan migration dan seeder sekaligus:
+
+```bash
+php artisan migrate --seed
+```
+
+### Langkah 8: Menjalankan Project
+
+Jalankan server Laravel menggunakan perintah:
+
+```bash
+php artisan serve
+```
+
+Jika berhasil, aplikasi dapat diakses melalui browser pada alamat:
+
+`http://127.0.0.1:8000`
+
+## 4. Perintah Tambahan
+
+Jika project menggunakan file storage Laravel, jalankan:
+
+```bash
+php artisan storage:link
+```
+
+Jika terjadi masalah cache konfigurasi, jalankan:
+
+```bash
+php artisan optimize:clear
+```
+
+## 5. Troubleshooting
+
+### Error Database Connection
+
+Pastikan:
+- MySQL sudah aktif.
+- Nama database pada file `.env` sudah benar.
+- Username dan password database sesuai.
+
+### Error Application Key
+
+Jalankan kembali:
+
+```bash
+php artisan key:generate
+```
+
+### Error Dependency
+
+Jika dependency belum terinstal, jalankan:
+
+```bash
+composer install
+```
+
+### Error Migration
+
+Pastikan database sudah dibuat dan konfigurasi pada file `.env` sudah sesuai.
+
+## 6. Menjalankan Kembali Project
+
+Setelah instalasi selesai, setiap kali ingin menjalankan project:
+
+1. Aktifkan MySQL melalui XAMPP.
+2. Buka terminal pada folder project.
+3. Jalankan:
+
+```bash
+php artisan serve
+```
+
+4. Buka browser dan akses:
+
+`http://127.
