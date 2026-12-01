@@ -27,7 +27,7 @@ git clone https://github.com/F-CBRL/sewa-lapangan-badminton.git
 Masuk ke folder project:
 
 ```bash
-cd nama-project
+cd sewa-lapangan-badminton
 ```
 
 Jika project sudah tersedia di komputer, buka terminal pada folder project tersebut.
