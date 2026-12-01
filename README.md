@@ -21,7 +21,7 @@ Sebelum melakukan instalasi, pastikan perangkat telah memiliki aplikasi berikut:
 Jika project tersedia di GitHub, jalankan perintah berikut pada terminal:
 
 ```bash
-git clone URL_REPOSITORY
+git clone https://github.com/F-CBRL/sewa-lapangan-badminton.git
 ```
 
 Masuk ke folder project:
